@@ -13,6 +13,8 @@ export const PROFILE = {
   discord: "https://discord.gg/fcTVw6pg",
   cv_fr: "/assets/Ian_Bin_Syahrul_Azlan_CV.pdf",
   cv_en: "/assets/Resume_IanHafizBinSyahrulAzlan.pdf",
+  videoCvUrl: "https://youtu.be/SEN-tH9Ldgs",
+  videoCvEmbed: "https://www.youtube-nocookie.com/embed/SEN-tH9Ldgs?rel=0",
   portrait: "/assets/photo_4_2026-01-14_23-51-13.jpg",
 };
 
@@ -51,6 +53,14 @@ export const COPY = {
         { k: "Based in", v: "Toulouse, FR" },
         { k: "Interests", v: "Photography · Sports · Travel · Baking" },
       ],
+    },
+    videoCv: {
+      eyebrow: "Video CV",
+      title: "Video Presentation (Video CV)",
+      description:
+        "A short video introduction covering my background, projects, and internship goals.",
+      watchOnYoutube: "Watch on YouTube",
+      iframeTitle: "Video Presentation (Video CV)",
     },
     skills: {
       eyebrow: "Skills",
@@ -131,6 +141,14 @@ export const COPY = {
         { k: "Basé à", v: "Toulouse, FR" },
         { k: "Centres d'intérêt", v: "Photographie · Sport · Voyage · Pâtisserie" },
       ],
+    },
+    videoCv: {
+      eyebrow: "CV vidéo",
+      title: "Présentation vidéo (CV vidéo)",
+      description:
+        "Découvrez mon parcours, mes projets et ma recherche de stage en format vidéo.",
+      watchOnYoutube: "Ouvrir sur YouTube",
+      iframeTitle: "Présentation vidéo (CV vidéo)",
     },
     skills: {
       eyebrow: "Compétences",

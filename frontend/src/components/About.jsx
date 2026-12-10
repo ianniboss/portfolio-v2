@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import Globe from "./Globe";
 import ErrorBoundary from "./ErrorBoundary";
+import VideoCV from "./VideoCV";
 import { useI18n } from "../context/I18nContext";
 import { PROFILE } from "../data/portfolio";
 
@@ -135,6 +136,8 @@ const About = () => {
             </motion.div>
           </div>
         </div>
+
+        <VideoCV />
       </div>
     </section>
   );
