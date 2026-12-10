@@ -102,6 +102,12 @@ export const COPY = {
       error: "An error occurred. Please try again or email me.",
       or: "Or reach me directly",
       emailUniversity: "ian.bin-syahrul-azlan@utoulouse.fr",
+      validation: {
+        nameRequired: "Please enter your name.",
+        emailRequired: "Please enter your email address.",
+        emailInvalid: "Please enter a valid email address.",
+        messageRequired: "Please write a message before sending.",
+      },
     },
     footer: {
       built: "Designed and built by Ian with React, Three.js, and FastAPI.",
@@ -191,6 +197,12 @@ export const COPY = {
       error: "Une erreur est survenue. Réessayez ou écrivez-moi.",
       or: "Ou contactez-moi directement",
       emailUniversity: "ian.bin-syahrul-azlan@utoulouse.fr",
+      validation: {
+        nameRequired: "Veuillez indiquer votre nom.",
+        emailRequired: "Veuillez indiquer votre adresse email.",
+        emailInvalid: "Veuillez saisir une adresse email valide.",
+        messageRequired: "Veuillez écrire un message avant d'envoyer.",
+      },
     },
     footer: {
       built: "Conçu et développé par Ian avec React, Three.js, et FastAPI.",

@@ -13,19 +13,52 @@ const Contact = () => {
   const { t, locale } = useI18n();
   const [particlesRef, particlesInView] = useInView("150px");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
+  const validate = (values) => {
+    const next = {};
+    const name = values.name.trim();
+    const email = values.email.trim();
+    const message = values.message.trim();
+    if (!name) next.name = t.contact.validation.nameRequired;
+    if (!email) {
+      next.email = t.contact.validation.emailRequired;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      next.email = t.contact.validation.emailInvalid;
+    }
+    if (!message) next.message = t.contact.validation.messageRequired;
+    return next;
+  };
+
+  const handleFieldChange = (field, value) => {
+    setForm((prev) => ({ ...prev, [field]: value }));
+    if (errors[field]) {
+      setErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+  };
+
   const onSubmit = async (e) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.message) return;
+    const nextErrors = validate(form);
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+    setErrors({});
     setStatus("sending");
     setErrorMsg("");
     try {
       const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ name: form.name, email: form.email, message: form.message, locale }),
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          message: form.message.trim(),
+          locale,
+        }),
       });
       if (!res.ok) throw new Error("formspree_error");
       setStatus("success");
@@ -103,6 +136,7 @@ const Contact = () => {
 
         <motion.form
           onSubmit={onSubmit}
+          noValidate
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -118,12 +152,21 @@ const Contact = () => {
               </span>
               <input
                 type="text"
+                name="name"
+                autoComplete="name"
                 required
                 value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                onChange={(e) => handleFieldChange("name", e.target.value)}
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? "contact-error-name" : undefined}
                 data-testid="contact-input-name"
-                className="bg-transparent border-b border-white/15 focus:border-[var(--amber)] outline-none py-2 text-base text-[var(--text-primary)] transition-colors"
+                className="bg-transparent border-b border-white/15 focus:border-[var(--amber)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-card)] rounded-sm py-2 px-1 text-base text-[var(--text-primary)] transition-colors"
               />
+              {errors.name && (
+                <span id="contact-error-name" role="alert" className="font-mono text-[11px] text-[#e07a5f]">
+                  {errors.name}
+                </span>
+              )}
             </label>
             <label className="flex flex-col gap-2">
               <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--text-secondary)]">
@@ -131,12 +174,21 @@ const Contact = () => {
               </span>
               <input
                 type="email"
+                name="email"
+                autoComplete="email"
                 required
                 value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                onChange={(e) => handleFieldChange("email", e.target.value)}
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? "contact-error-email" : undefined}
                 data-testid="contact-input-email"
-                className="bg-transparent border-b border-white/15 focus:border-[var(--amber)] outline-none py-2 text-base text-[var(--text-primary)] transition-colors"
+                className="bg-transparent border-b border-white/15 focus:border-[var(--amber)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-card)] rounded-sm py-2 px-1 text-base text-[var(--text-primary)] transition-colors"
               />
+              {errors.email && (
+                <span id="contact-error-email" role="alert" className="font-mono text-[11px] text-[#e07a5f]">
+                  {errors.email}
+                </span>
+              )}
             </label>
           </div>
           <label className="flex flex-col gap-2 mt-8">
@@ -144,13 +196,21 @@ const Contact = () => {
               {t.contact.message}
             </span>
             <textarea
+              name="message"
               rows={5}
               required
               value={form.message}
-              onChange={(e) => setForm({ ...form, message: e.target.value })}
+              onChange={(e) => handleFieldChange("message", e.target.value)}
+              aria-invalid={Boolean(errors.message)}
+              aria-describedby={errors.message ? "contact-error-message" : undefined}
               data-testid="contact-input-message"
-              className="bg-transparent border-b border-white/15 focus:border-[var(--amber)] outline-none py-2 text-base text-[var(--text-primary)] transition-colors resize-none"
+              className="bg-transparent border-b border-white/15 focus:border-[var(--amber)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-card)] rounded-sm py-2 px-1 text-base text-[var(--text-primary)] transition-colors resize-none"
             />
+            {errors.message && (
+              <span id="contact-error-message" role="alert" className="font-mono text-[11px] text-[#e07a5f]">
+                {errors.message}
+              </span>
+            )}
           </label>
 
           <div className="mt-10 flex items-center justify-between flex-wrap gap-4">
@@ -169,6 +229,8 @@ const Contact = () => {
 
             {status === "success" && (
               <span
+                role="status"
+                aria-live="polite"
                 data-testid="contact-success"
                 className="font-mono text-[12px] text-[var(--teal)]"
               >
@@ -177,6 +239,7 @@ const Contact = () => {
             )}
             {status === "error" && (
               <span
+                role="alert"
                 data-testid="contact-error"
                 className="font-mono text-[12px] text-[#e07a5f]"
               >
