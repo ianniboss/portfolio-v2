@@ -4,6 +4,7 @@ import HeroScene from "./HeroScene";
 import ErrorBoundary from "./ErrorBoundary";
 import { useI18n } from "../context/I18nContext";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import { PROFILE } from "../data/portfolio";
 
 const Typed = ({ text, delay = 0, speed = 55, className = "" }) => {
   const [out, setOut] = useState("");
@@ -35,7 +36,8 @@ const Typed = ({ text, delay = 0, speed = 55, className = "" }) => {
 };
 
 const Hero = () => {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const cvUrl = locale === "fr" ? PROFILE.cv_fr : PROFILE.cv_en;
 
   return (
     <section
@@ -106,6 +108,18 @@ const Hero = () => {
             <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
               →
             </span>
+          </a>
+          <a
+            href={cvUrl}
+            download
+            target="_blank"
+            rel="noreferrer noopener"
+            data-testid="hero-cta-cv"
+            data-magnetic
+            className="inline-flex items-center gap-2.5 border border-[var(--amber)]/60 bg-[var(--amber)]/10 px-6 py-3 rounded-full font-medium text-[var(--text-primary)] hover:border-[var(--amber)] hover:text-[var(--amber)] transition-all duration-300"
+          >
+            <span aria-hidden="true">↓</span>
+            {t.hero.cta_cv}
           </a>
           <a
             href="#contact"

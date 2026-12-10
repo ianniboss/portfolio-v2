@@ -18,7 +18,7 @@ const Marquee = () => {
     "React",
     "Docker",
     "SCRUM",
-    "PHP 8.4",
+    "PHP 8.5",
     "Linux",
     "PL/SQL",
     "Oracle APEX",

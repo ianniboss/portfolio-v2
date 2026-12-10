@@ -36,6 +36,7 @@ export const COPY = {
         "I build software and web applications with Java, React, SQL, and Docker. I am looking for a 12 to 16 week IT internship starting March 1, 2027.",
       cta_primary: "View projects",
       cta_secondary: "Get in touch",
+      cta_cv: "Download CV",
       scroll: "Scroll to explore",
     },
     about: {
@@ -124,6 +125,7 @@ export const COPY = {
         "Je développe des applications logicielles et web avec Java, React, SQL et Docker. Je recherche un stage de 12 à 16 semaines en informatique à partir du 1er mars 2027.",
       cta_primary: "Voir les projets",
       cta_secondary: "Me contacter",
+      cta_cv: "Télécharger mon CV",
       scroll: "Faire défiler",
     },
     about: {
