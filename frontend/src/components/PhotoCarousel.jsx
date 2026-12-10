@@ -114,25 +114,9 @@ const PhotoCarousel = () => {
           />
         </AnimatePresence>
 
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent pointer-events-none z-[1]" />
-
-        <div 
-          className="absolute bottom-4 md:bottom-6 left-4 md:left-6 text-white text-sm md:text-base font-display drop-shadow-md z-10"
-          aria-live="polite"
-        >
-          {caption}
-        </div>
-
-        <div 
-          className="absolute bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 bg-black/50 backdrop-blur-sm text-white font-mono text-xs md:text-sm px-3 py-1 rounded-full z-10 tracking-widest"
-          aria-live="polite"
-        >
-          {String(currentIndex + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
-        </div>
-
         <button
           onClick={() => navigate(-1)}
-          className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 w-11 h-11 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-sm text-white transition-colors z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
+          className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 w-11 h-11 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm text-white transition-colors z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
           aria-label="Previous photo"
         >
           <svg className="w-5 h-5 md:w-6 md:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -141,13 +125,28 @@ const PhotoCarousel = () => {
         </button>
         <button
           onClick={() => navigate(1)}
-          className="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 w-11 h-11 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-sm text-white transition-colors z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
+          className="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 w-11 h-11 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm text-white transition-colors z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
           aria-label="Next photo"
         >
           <svg className="w-5 h-5 md:w-6 md:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg>
         </button>
+      </div>
+
+      <div className="mt-3 flex items-center justify-between gap-4">
+        <div
+          className="text-[var(--text-primary)] text-sm md:text-base font-display min-w-0 truncate"
+          aria-live="polite"
+        >
+          {caption}
+        </div>
+        <div
+          className="shrink-0 bg-white/[0.06] border border-white/10 text-[var(--text-secondary)] font-mono text-xs px-3 py-1 rounded-full tracking-widest"
+          aria-live="polite"
+        >
+          {String(currentIndex + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
+        </div>
       </div>
 
       <div 

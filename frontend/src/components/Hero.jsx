@@ -52,7 +52,7 @@ const Hero = () => {
     <section
       id="home"
       data-testid="section-hero"
-      className="relative min-h-screen w-full overflow-hidden"
+      className="relative min-h-[100dvh] w-full overflow-hidden flex items-center"
     >
       <div ref={sceneRef} className="absolute inset-0 z-0" aria-hidden="true">
         {sceneInView && (
@@ -73,7 +73,7 @@ const Hero = () => {
         }}
       />
 
-      <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 lg:px-20 pt-40 md:pt-44 pb-24">
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-12 lg:px-20 pt-24 pb-16">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -143,27 +143,7 @@ const Hero = () => {
             {t.hero.cta_secondary}
           </a>
         </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.2, delay: 2.3 }}
-          className="absolute bottom-8 left-6 md:left-12 lg:left-20 flex items-center gap-3 text-[11px] font-mono tracking-[0.25em] uppercase text-[var(--text-secondary)]"
-        >
-          <span
-            className="inline-block w-8 h-px bg-[var(--text-secondary)] origin-left"
-            style={{ animation: "pulse 2s ease-in-out infinite" }}
-          />
-          {t.hero.scroll}
-        </motion.div>
       </div>
-
-      <style>{`
-        @keyframes pulse {
-          0%, 100% { transform: scaleX(0.4); opacity: 0.4; }
-          50% { transform: scaleX(1); opacity: 1; }
-        }
-      `}</style>
     </section>
   );
 };
