@@ -44,8 +44,8 @@ const HeroScene = () => {
   const shapes = useMemo(
     () => [
       { position: [-2.8, 0.8, -1], color: "#C8903A", scale: 1.4, wireframe: true },
-      { position: [2.2, -0.6, -0.5], color: "#2A8B7A", scale: 1.05, wireframe: false },
-      { position: [0.5, 1.6, -2.2], color: "#8C6BB6", scale: 0.7, wireframe: true },
+      { position: [2.2, -0.6, -0.5], color: "#3eb09c", scale: 1.05, wireframe: false },
+      { position: [0.5, 1.6, -2.2], color: "#a88ad0", scale: 0.7, wireframe: true },
       { position: [-1.4, -1.6, -1.2], color: "#F0EDE6", scale: 0.45, wireframe: false },
       { position: [3.0, 1.4, -3], color: "#C8903A", scale: 0.55, wireframe: true },
     ],
@@ -66,7 +66,7 @@ const HeroScene = () => {
       <ambientLight intensity={0.55} />
       <directionalLight position={[5, 5, 5]} intensity={1.1} color="#F0EDE6" />
       <pointLight position={[-4, -2, -2]} intensity={1.4} color="#C8903A" />
-      <pointLight position={[4, 3, 1]} intensity={0.9} color="#2A8B7A" />
+      <pointLight position={[4, 3, 1]} intensity={0.9} color="#3eb09c" />
 
       <Suspense fallback={null}>
         <MouseRig reduced={reduced}>

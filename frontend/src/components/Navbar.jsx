@@ -74,7 +74,7 @@ const Navbar = () => {
             style={{ background: "var(--amber)" }}
           />
           I.S.A
-          <span className="hidden md:inline text-[10px] font-mono uppercase tracking-[0.28em] text-[var(--text-secondary)] ml-2">
+          <span className="hidden md:inline text-[11px] font-mono uppercase tracking-[0.25em] text-[var(--text-secondary)] ml-2">
             Portfolio / 2026
           </span>
         </a>

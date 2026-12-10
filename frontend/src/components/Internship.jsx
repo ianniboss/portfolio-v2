@@ -7,8 +7,8 @@ import { useReducedMotion } from "../hooks/useReducedMotion";
 const accentHex = (a) => {
   switch (a) {
     case "amber":  return "#C8903A";
-    case "teal":   return "#2A8B7A";
-    case "purple": return "#8C6BB6";
+    case "teal":   return "#3eb09c";
+    case "purple": return "#a88ad0";
     default:       return "#9A9490";
   }
 };
@@ -49,11 +49,11 @@ const Beat = ({ beat, index, total, locale, reduced }) => {
 
       <div className="md:w-1/2 flex flex-col justify-center gap-5">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[var(--text-secondary)]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--text-secondary)]">
             {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </span>
           <span
-            className="font-mono text-[10px] uppercase tracking-[0.3em]"
+            className="font-mono text-[11px] uppercase tracking-[0.25em]"
             style={{ color }}
           >
             {beat.date}

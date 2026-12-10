@@ -44,7 +44,7 @@ const CalendarInner = ({ username, label, link, reducedMotion }) => {
           target="_blank"
           rel="noreferrer noopener"
           aria-label="GitHub profile ianniboss"
-          className="font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--text-secondary)] hover:text-[var(--amber)] transition-colors duration-200 inline-flex items-center gap-1"
+          className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-secondary)] hover:text-[var(--amber)] transition-colors duration-200 inline-flex items-center gap-1"
         >
           &#8599; ianniboss
         </a>

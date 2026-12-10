@@ -83,7 +83,7 @@ const DotGlobe = () => {
       </mesh>
       <mesh position={[france.x * 1.04, france.y * 1.04, france.z * 1.04]}>
         <sphereGeometry args={[0.035, 12, 12]} />
-        <meshBasicMaterial color="#2A8B7A" />
+        <meshBasicMaterial color="#3eb09c" />
       </mesh>
       <Line points={arcPoints} color="#C8903A" lineWidth={1.4} transparent opacity={0.9} />
     </group>

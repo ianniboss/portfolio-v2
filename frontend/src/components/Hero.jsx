@@ -148,7 +148,7 @@ const Hero = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.2, delay: 2.3 }}
-          className="absolute bottom-8 left-6 md:left-12 lg:left-20 flex items-center gap-3 text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--text-secondary)]"
+          className="absolute bottom-8 left-6 md:left-12 lg:left-20 flex items-center gap-3 text-[11px] font-mono tracking-[0.25em] uppercase text-[var(--text-secondary)]"
         >
           <span
             className="inline-block w-8 h-px bg-[var(--text-secondary)] origin-left"

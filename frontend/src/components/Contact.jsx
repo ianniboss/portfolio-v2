@@ -73,7 +73,7 @@ const Contact = () => {
           </p>
 
           <div className="mt-10 border-t border-white/10 pt-8 space-y-4 font-mono text-[12px]">
-            <div className="text-[10px] uppercase tracking-[0.3em] text-[var(--amber)] mb-2">
+            <div className="text-[11px] uppercase tracking-[0.25em] text-[var(--amber)] mb-2">
               {t.contact.or}
             </div>
             <a
@@ -113,7 +113,7 @@ const Contact = () => {
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <label className="flex flex-col gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[var(--text-secondary)]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--text-secondary)]">
                 {t.contact.name}
               </span>
               <input
@@ -126,7 +126,7 @@ const Contact = () => {
               />
             </label>
             <label className="flex flex-col gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[var(--text-secondary)]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--text-secondary)]">
                 {t.contact.email}
               </span>
               <input
@@ -140,7 +140,7 @@ const Contact = () => {
             </label>
           </div>
           <label className="flex flex-col gap-2 mt-8">
-            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[var(--text-secondary)]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--text-secondary)]">
               {t.contact.message}
             </span>
             <textarea

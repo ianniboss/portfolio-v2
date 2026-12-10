@@ -10,7 +10,7 @@ const TimelineList = ({ items, locale, dotColor, startIndex = 0 }) => (
       const title = locale === "fr" ? item.titleFr : item.titleEn;
       const desc = locale === "fr" ? item.descFr : item.descEn;
       const color =
-        dotColor || (item.kind === "work" ? "#C8903A" : "#2A8B7A");
+        dotColor || (item.kind === "work" ? "#C8903A" : "#3eb09c");
 
       return (
         <motion.li
@@ -29,7 +29,7 @@ const TimelineList = ({ items, locale, dotColor, startIndex = 0 }) => (
               boxShadow: `0 0 0 4px #0D0D0D`,
             }}
           />
-          <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[var(--text-secondary)]">
+          <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--text-secondary)]">
             {item.period}
           </div>
           <div className="mt-2 font-display text-xl md:text-2xl text-[var(--text-primary)]">

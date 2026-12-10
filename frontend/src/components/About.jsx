@@ -62,7 +62,7 @@ const About = () => {
                     "linear-gradient(180deg, rgba(200,144,58,0) 0%, rgba(200,144,58,0) 60%, rgba(200,144,58,0.18) 100%)",
                 }}
               />
-              <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.3em] text-[var(--text-primary)]">
+              <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.25em] text-[var(--text-primary)]">
                 <span>// IAN</span>
                 <span>Toulouse · FR</span>
               </div>
@@ -75,7 +75,7 @@ const About = () => {
                   data-testid={`about-fact-${idx}`}
                   className="flex flex-col gap-1 border-t border-white/10 pt-3"
                 >
-                  <span className="text-[var(--text-secondary)] uppercase tracking-[0.2em] text-[10px]">
+                  <span className="text-[var(--text-secondary)] uppercase tracking-[0.2em] text-[11px]">
                     {f.k}
                   </span>
                   <span className="text-[var(--text-primary)]">{f.v}</span>
@@ -137,7 +137,7 @@ const About = () => {
                 )}
               </div>
               <div className="font-mono text-[12px] leading-relaxed text-[var(--text-secondary)]">
-                <div className="text-[10px] uppercase tracking-[0.3em] text-[var(--amber)] mb-2">
+                <div className="text-[11px] uppercase tracking-[0.25em] text-[var(--amber)] mb-2">
                   Two worlds
                 </div>
                 Kuala Lumpur → Toulouse · ~10,500 km. Bilingual upbringing, a Malaysian work ethic, a French academic frame. Both languages of the keyboard.

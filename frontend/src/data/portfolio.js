@@ -225,8 +225,8 @@ export const SKILLS = [
 
 export const SKILL_GROUP_COLORS = {
   lang: "#C8903A",
-  web: "#2A8B7A",
-  data: "#8C6BB6",
+  web: "#3eb09c",
+  data: "#a88ad0",
   ops: "#9A9490",
 };
 

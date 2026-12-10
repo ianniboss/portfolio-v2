@@ -9,9 +9,9 @@ const accentColor = (a) => {
     case "amber":
       return "#C8903A";
     case "teal":
-      return "#2A8B7A";
+      return "#3eb09c";
     case "purple":
-      return "#8C6BB6";
+      return "#a88ad0";
     default:
       return "#9A9490";
   }
@@ -50,12 +50,12 @@ const ProjectCover = ({ hue, accent, title, year, ongoing, imageUrl, locale, fli
       }}
     />
     <div className="relative z-10 h-full min-h-[360px] p-6 flex flex-col justify-between gap-6">
-      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.3em] text-[var(--text-secondary)]">
+      <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--text-secondary)]">
         <span>{year}</span>
         <div className="flex items-center gap-2">
           {ongoing && (
             <span
-              className="px-2 py-0.5 rounded-full text-[9px]"
+              className="px-2 py-0.5 rounded-full text-[11px]"
               style={{ background: `${accentColor(accent)}22`, color: accentColor(accent), border: `1px solid ${accentColor(accent)}55` }}
             >
               live
@@ -155,7 +155,7 @@ const ProjectCard = ({ project, index, locale }) => {
             className={`flip-face flip-back border border-white/10 rounded-sm overflow-y-auto bg-[var(--surface-card)] p-6 flex flex-col justify-between gap-6 ${flipped ? "pointer-events-auto" : "pointer-events-none"}`}
           >
             <div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-[var(--amber)] mb-3">
+              <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--amber)] mb-3">
                 {type}
               </div>
               <h3 className="font-display text-xl md:text-2xl text-[var(--text-primary)] leading-tight">
@@ -170,7 +170,7 @@ const ProjectCard = ({ project, index, locale }) => {
                 {project.stack.map((s) => (
                   <span
                     key={s}
-                    className="px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-[0.15em] border border-white/15 rounded-full text-[var(--text-secondary)]"
+                    className="px-2.5 py-0.5 text-[11px] font-mono uppercase tracking-[0.15em] border border-white/15 rounded-full text-[var(--text-secondary)]"
                   >
                     {s}
                   </span>
@@ -178,7 +178,7 @@ const ProjectCard = ({ project, index, locale }) => {
               </div>
 
               <div className="flex items-center justify-between gap-3 flex-wrap">
-                <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.25em]">
+                <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em]">
                   {project.demoUrl ? (
                     <a
                       href={project.demoUrl}
