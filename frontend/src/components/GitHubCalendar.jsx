@@ -19,7 +19,7 @@ const AMBER_THEME = {
   ],
 };
 
-const CalendarInner = ({ username, label, link, reducedMotion }) => {
+const CalendarInner = ({ username, label, link, profileLabel, graphLabel, reducedMotion }) => {
   const [failed, setFailed] = useState(false);
   const handleError = useCallback(() => setFailed(true), []);
 
@@ -43,7 +43,7 @@ const CalendarInner = ({ username, label, link, reducedMotion }) => {
           href={link}
           target="_blank"
           rel="noreferrer noopener"
-          aria-label="GitHub profile ianniboss"
+          aria-label={profileLabel}
           className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-secondary)] hover:text-[var(--amber)] transition-colors duration-200 inline-flex items-center gap-1"
         >
           &#8599; ianniboss
@@ -52,7 +52,7 @@ const CalendarInner = ({ username, label, link, reducedMotion }) => {
 
       <div
         style={{ overflowX: "auto", overflowY: "hidden", paddingBottom: "4px" }}
-        aria-label="GitHub contribution graph"
+        aria-label={graphLabel}
       >
         <ReactGitHubCalendar
           username={username}
@@ -113,6 +113,8 @@ const GitHubCalendar = () => {
             username="ianniboss"
             label={t.projects.githubActivity}
             link="https://github.com/ianniboss"
+            profileLabel={t.projects.githubProfileLabel}
+            graphLabel={t.projects.githubGraphLabel}
             reducedMotion={reducedMotion}
           />
         </CalendarErrorBoundary>

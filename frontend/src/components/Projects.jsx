@@ -17,7 +17,7 @@ const accentColor = (a) => {
   }
 };
 
-const ProjectCover = ({ hue, accent, title, year, ongoing, imageUrl, locale, flipped, onFlip }) => (
+const ProjectCover = ({ hue, accent, title, year, ongoing, imageUrl, labels, flipped, onFlip }) => (
   <div
     className="relative w-full h-full min-h-[360px] overflow-hidden group"
     style={{
@@ -58,7 +58,7 @@ const ProjectCover = ({ hue, accent, title, year, ongoing, imageUrl, locale, fli
               className="px-2 py-0.5 rounded-full text-[11px]"
               style={{ background: `${accentColor(accent)}22`, color: accentColor(accent), border: `1px solid ${accentColor(accent)}55` }}
             >
-              live
+              {labels.liveBadge}
             </span>
           )}
           <span aria-hidden="true" style={{ color: accentColor(accent) }}>●</span>
@@ -75,14 +75,14 @@ const ProjectCover = ({ hue, accent, title, year, ongoing, imageUrl, locale, fli
           aria-expanded={flipped}
           className="mt-4 min-h-[44px] md:min-h-0 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--amber)] hover:underline"
         >
-          {locale === "fr" ? "Voir les détails" : "Show details"} →
+          {labels.showDetails} →
         </button>
       </div>
     </div>
   </div>
 );
 
-const ProjectCard = ({ project, index, locale }) => {
+const ProjectCard = ({ project, index, locale, labels }) => {
   const [flipped, setFlipped] = useState(false);
   const [dismissedHover, setDismissedHover] = useState(false);
   const title = locale === "fr" ? project.titleFr : project.titleEn;
@@ -145,7 +145,7 @@ const ProjectCard = ({ project, index, locale }) => {
               year={project.year}
               ongoing={project.ongoing}
               imageUrl={project.image}
-              locale={locale}
+              labels={labels}
               flipped={flipped}
               onFlip={handleOpen}
             />
@@ -188,7 +188,7 @@ const ProjectCard = ({ project, index, locale }) => {
                       data-testid={`project-demo-${project.id}`}
                       className="min-h-[44px] md:min-h-0 text-[var(--amber)] hover:underline inline-flex items-center gap-1"
                     >
-                      ↗ {locale === "fr" ? "Démo" : "Demo"}
+                      ↗ {labels.demoLabel}
                     </a>
                   ) : null}
                   {project.sourceUrl ? (
@@ -200,11 +200,11 @@ const ProjectCard = ({ project, index, locale }) => {
                       data-testid={`project-source-${project.id}`}
                       className="min-h-[44px] md:min-h-0 text-[var(--text-primary)] hover:text-[var(--amber)] inline-flex items-center gap-1"
                     >
-                      ↗ {locale === "fr" ? "Source" : "Source"}
+                      ↗ {labels.sourceLabel}
                     </a>
                   ) : (
                     <span className="text-[var(--text-secondary)]">
-                      {locale === "fr" ? "Code sur demande" : "Code on request"}
+                      {labels.empty_links}
                     </span>
                   )}
                 </div>
@@ -215,7 +215,7 @@ const ProjectCard = ({ project, index, locale }) => {
                   data-testid={`project-flip-${project.id}`}
                   className="min-h-[44px] md:min-h-0 inline-flex items-center text-[11px] font-mono uppercase tracking-[0.3em] text-[var(--text-secondary)] hover:text-[var(--amber)] transition-colors"
                 >
-                  ← {locale === "fr" ? "Retour" : "Back"}
+                  ← {labels.backLabel}
                 </button>
               </div>
             </div>
@@ -230,13 +230,7 @@ const ProjectCard = ({ project, index, locale }) => {
         data-testid={`project-toggle-${project.id}`}
         className="mt-2 self-start min-h-[44px] md:min-h-0 inline-flex items-center text-[11px] font-mono uppercase tracking-[0.3em] text-[var(--text-secondary)] hover:text-[var(--amber)] transition-colors"
       >
-        {flipped
-          ? locale === "fr"
-            ? "Voir l'aperçu"
-            : "Show preview"
-          : locale === "fr"
-            ? "Voir les détails"
-            : "Show details"}
+        {flipped ? labels.showPreview : labels.showDetails}
       </button>
     </motion.div>
   );
@@ -268,7 +262,7 @@ const Projects = () => {
 
         <div className="mt-14 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
           {PROJECTS.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} locale={locale} />
+            <ProjectCard key={p.id} project={p} index={i} locale={locale} labels={t.projects} />
           ))}
         </div>
 

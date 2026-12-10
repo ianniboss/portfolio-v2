@@ -51,7 +51,7 @@ const About = () => {
             <div className="relative aspect-[4/5] overflow-hidden border border-white/10 rounded-sm group">
               <img
                 src={PORTRAIT_URL}
-                alt="Ian Bin Syahrul Azlan portrait"
+                alt={t.about.portraitAlt}
                 data-testid="about-portrait"
                 className="w-full h-full object-cover object-[50%_18%] grayscale contrast-105 brightness-95 group-hover:grayscale-0 transition-all duration-700"
               />
@@ -138,9 +138,9 @@ const About = () => {
               </div>
               <div className="font-mono text-[12px] leading-relaxed text-[var(--text-secondary)]">
                 <div className="text-[11px] uppercase tracking-[0.25em] text-[var(--amber)] mb-2">
-                  Two worlds
+                  {t.about.twoWorldsHeading}
                 </div>
-                Kuala Lumpur → Toulouse · ~10,500 km. Bilingual upbringing, a Malaysian work ethic, a French academic frame. Both languages of the keyboard.
+                {t.about.twoWorldsText}
               </div>
             </motion.div>
           </div>

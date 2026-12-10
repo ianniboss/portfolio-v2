@@ -4,12 +4,7 @@ import { SKILLS, SKILL_GROUP_COLORS } from "../data/portfolio";
 import { useI18n } from "../context/I18nContext";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 
-const GROUPS = [
-  { key: "lang", labelEn: "Languages", labelFr: "Langages" },
-  { key: "web", labelEn: "Web", labelFr: "Web" },
-  { key: "data", labelEn: "Data", labelFr: "Données" },
-  { key: "ops", labelEn: "DevOps", labelFr: "DevOps" },
-];
+const GROUP_KEYS = ["lang", "web", "data", "ops"];
 
 const SkillBar = ({ name, level, color, animate }) => {
   const barRef = useRef(null);
@@ -87,14 +82,14 @@ const CategoryBlock = ({ groupKey, label, color, skills, animate }) => (
 );
 
 const Skills = () => {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const reduced = useReducedMotion();
 
-  const grouped = GROUPS.map((g) => ({
-    ...g,
-    label: locale === "fr" ? g.labelFr : g.labelEn,
-    color: SKILL_GROUP_COLORS[g.key],
-    skills: SKILLS.filter((s) => s.group === g.key),
+  const grouped = GROUP_KEYS.map((key, idx) => ({
+    key,
+    label: t.skills.groups[idx],
+    color: SKILL_GROUP_COLORS[key],
+    skills: SKILLS.filter((s) => s.group === key),
   }));
 
   return (

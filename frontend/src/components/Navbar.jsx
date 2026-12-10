@@ -136,7 +136,7 @@ const Navbar = () => {
             onClick={() => setOpen((s) => !s)}
             data-testid="nav-mobile-toggle"
             className="md:hidden text-[var(--text-primary)] min-h-[44px] min-w-[44px] flex items-center justify-center"
-            aria-label="Toggle menu"
+            aria-label={t.nav.toggleMenu}
             aria-expanded={open}
             aria-controls="mobile-nav-menu"
           >
@@ -159,7 +159,7 @@ const Navbar = () => {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="md:hidden overflow-hidden border-t border-white/5 bg-[#0D0D0D]/95 backdrop-blur-xl"
           >
-            <nav aria-label="Mobile navigation" className="px-6 py-6 flex flex-col gap-2">
+            <nav aria-label={t.nav.mobileNavLabel} className="px-6 py-6 flex flex-col gap-2">
               {navItems.map((item) => (
                 <a
                   key={item.id}

@@ -85,7 +85,7 @@ const PhotoCarousel = () => {
       className="mt-16 w-full max-w-5xl mx-auto focus:outline-none" 
       onKeyDown={handleKeyDown} 
       tabIndex={0} 
-      aria-label="Photo carousel"
+      aria-label={t.experience.carousel.regionLabel}
     >
       <div className="eyebrow mb-4">/ {t.experience.communityMoments}</div>
       
@@ -117,7 +117,7 @@ const PhotoCarousel = () => {
         <button
           onClick={() => navigate(-1)}
           className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 w-11 h-11 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm text-white transition-colors z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
-          aria-label="Previous photo"
+          aria-label={t.experience.carousel.prevPhoto}
         >
           <svg className="w-5 h-5 md:w-6 md:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -126,7 +126,7 @@ const PhotoCarousel = () => {
         <button
           onClick={() => navigate(1)}
           className="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 w-11 h-11 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm text-white transition-colors z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
-          aria-label="Next photo"
+          aria-label={t.experience.carousel.nextPhoto}
         >
           <svg className="w-5 h-5 md:w-6 md:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -165,12 +165,12 @@ const PhotoCarousel = () => {
               className={`relative flex-shrink-0 snap-center min-h-[44px] rounded-md overflow-hidden transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] ${
                 isActive ? 'w-24 md:w-32 ring-2 ring-[var(--amber)]' : 'w-[68px] md:w-20 opacity-60 hover:opacity-100'
               } aspect-[3/2]`}
-              aria-label={`Go to photo ${idx + 1}`}
+              aria-label={`${t.experience.carousel.goToPhoto} ${idx + 1}`}
               aria-current={isActive ? 'true' : 'false'}
             >
               <img
                 src={img.thumb}
-                alt={`Thumbnail ${idx + 1}`}
+                alt={`${t.experience.carousel.thumbnail} ${idx + 1}`}
                 className="w-full h-full object-cover"
                 loading="lazy"
               />
