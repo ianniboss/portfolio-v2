@@ -33,7 +33,7 @@ export const COPY = {
       eyebrow: "Junior Developer in Toulouse, France",
       titleParts: ["Building", "between two worlds."],
       subtitle:
-        "I build with Java and web technologies. I seek a software development alternance starting October 12, 2026 (flexible up to November 30, 2026). My schedule alternates one month in a company and one month at school.",
+        "I build software and web applications with Java, React, SQL, and Docker. I am looking for a 12 to 16 week IT internship starting March 1, 2027.",
       cta_primary: "View projects",
       cta_secondary: "Get in touch",
       scroll: "Scroll to explore",
@@ -49,7 +49,7 @@ export const COPY = {
       facts: [
         { k: "Languages", v: "Malay · English (C2) · French (B2)" },
         { k: "Studying", v: "BUT Informatique · IUT Toulouse III" },
-        { k: "Looking for", v: "Alternance, starting Oct 12, 2026 (flexible to Nov 30, 2026)" },
+        { k: "Looking for", v: "12 to 16 week internship, starting March 1, 2027" },
         { k: "Based in", v: "Toulouse, FR" },
         { k: "Interests", v: "Photography · Sports · Travel · Baking" },
       ],
@@ -58,7 +58,7 @@ export const COPY = {
       eyebrow: "Video CV",
       title: "Video Presentation (Video CV)",
       description:
-        "A short video introduction covering my background, projects, and internship goals.",
+        "A short video introduction covering my background, projects, and March 2027 internship goals.",
       watchOnYoutube: "Watch on YouTube",
       iframeTitle: "Video Presentation (Video CV)",
     },
@@ -91,7 +91,7 @@ export const COPY = {
       eyebrow: "Contact",
       title: "Let's talk.",
       subtitle:
-        "I seek a software development alternance starting October 12, 2026 (flexible up to November 30, 2026). Send a message. I reply within one day.",
+        "I am looking for a 12 to 16 week software development internship starting March 1, 2027. Send a message and I will reply within one day.",
       name: "Your name",
       email: "Your email",
       message: "Your message",
@@ -121,7 +121,7 @@ export const COPY = {
       eyebrow: "Développeur junior à Toulouse",
       titleParts: ["Construire", "entre deux mondes."],
       subtitle:
-        "Je développe en Java et technologies web. Je cherche une alternance en développement logiciel à partir du 12 octobre 2026 (démarrage flexible jusqu'au 30 novembre 2026). Mon rythme alterne un mois en entreprise et un mois à l'école.",
+        "Je développe des applications logicielles et web avec Java, React, SQL et Docker. Je recherche un stage de 12 à 16 semaines en informatique à partir du 1er mars 2027.",
       cta_primary: "Voir les projets",
       cta_secondary: "Me contacter",
       scroll: "Faire défiler",
@@ -137,7 +137,7 @@ export const COPY = {
       facts: [
         { k: "Langues", v: "Malais · Anglais (C2) · Français (B2)" },
         { k: "Études", v: "BUT Informatique · IUT Toulouse III" },
-        { k: "Recherche", v: "Alternance, dès le 12 oct 2026 (flexible jusqu'au 30 nov 2026)" },
+        { k: "Recherche", v: "Stage de 12 à 16 semaines, à partir du 1er mars 2027" },
         { k: "Basé à", v: "Toulouse, FR" },
         { k: "Centres d'intérêt", v: "Photographie · Sport · Voyage · Pâtisserie" },
       ],
@@ -146,7 +146,7 @@ export const COPY = {
       eyebrow: "CV vidéo",
       title: "Présentation vidéo (CV vidéo)",
       description:
-        "Découvrez mon parcours, mes projets et ma recherche de stage en format vidéo.",
+        "Une courte présentation vidéo de mon parcours, mes projets et ma recherche de stage pour mars 2027.",
       watchOnYoutube: "Ouvrir sur YouTube",
       iframeTitle: "Présentation vidéo (CV vidéo)",
     },
@@ -179,7 +179,7 @@ export const COPY = {
       eyebrow: "Contact",
       title: "Discutons.",
       subtitle:
-        "Je cherche une alternance en développement logiciel à partir du 12 octobre 2026 (démarrage flexible jusqu'au 30 novembre 2026). Envoyez un message. Je réponds sous un jour.",
+        "Je recherche un stage de 12 à 16 semaines en développement logiciel à partir du 1er mars 2027. Envoyez-moi un message, je réponds sous un jour.",
       name: "Votre nom",
       email: "Votre email",
       message: "Votre message",
@@ -602,9 +602,9 @@ export const INTERNSHIP_BEATS = [
     titleEn: "One more thing, and what I took from it",
     titleFr: "Une dernière chose, et ce que j'en retiens",
     textEn:
-      "I also proposed and built a redesign of the platform's resource-links page, turning it into a card carousel to highlight the most frequently used databases. Spending twelve weeks navigating an existing production codebase with a real research team taught me that \"modernization\" is mostly about identifying the root problems first. This practical mindset is what I want to bring to my next alternance.",
+      "I also proposed and built a redesign of the platform's resource-links page, turning it into a card carousel to highlight the most frequently used databases. Spending twelve weeks navigating an existing production codebase with a real research team taught me that \"modernization\" is mostly about identifying the root problems first. This practical mindset is what I want to bring to my March 2027 internship.",
     textFr:
-      "J'ai aussi proposé et intégré une refonte de la page des ressources de la plateforme, utilisant un carrousel de cartes pour mettre en évidence les bases de données les plus consultées. Passer douze semaines dans le code de production d'une autre équipe m'a appris qu'une mission de « modernisation » commence toujours par l'identification des vrais problèmes sous-jacents. C'est cette approche concrète que je souhaite appliquer lors de mon alternance.",
+      "J'ai aussi proposé et intégré une refonte de la page des ressources de la plateforme, utilisant un carrousel de cartes pour mettre en évidence les bases de données les plus consultées. Passer douze semaines dans le code de production d'une autre équipe m'a appris qu'une mission de « modernisation » commence toujours par l'identification des vrais problèmes sous-jacents. C'est cette approche concrète que je souhaite appliquer lors de mon stage de mars 2027.",
   },
 ];
 

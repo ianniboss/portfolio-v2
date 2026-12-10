@@ -23,7 +23,7 @@ const Marquee = () => {
     "PL/SQL",
     "Oracle APEX",
     "Toulouse → World",
-    "Alternance · Oct 2026",
+    "Internship · Mar 2027",
   ];
   return (
     <div
