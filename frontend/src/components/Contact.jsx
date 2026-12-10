@@ -112,21 +112,21 @@ const Contact = () => {
             <a
               data-testid="contact-email"
               href={`mailto:${PROFILE.email}`}
-              className="block text-[var(--text-primary)] hover:text-[var(--amber)] transition-colors"
+              className="min-h-[44px] md:min-h-0 flex items-center text-[var(--text-primary)] hover:text-[var(--amber)] transition-colors"
             >
               ↗ {PROFILE.email}
             </a>
             <a
               data-testid="contact-email-university"
               href={`mailto:${PROFILE.emailUniversity}`}
-              className="block text-[var(--text-primary)] hover:text-[var(--amber)] transition-colors"
+              className="min-h-[44px] md:min-h-0 flex items-center text-[var(--text-primary)] hover:text-[var(--amber)] transition-colors"
             >
               ↗ {PROFILE.emailUniversity}
             </a>
             <a
               data-testid="contact-phone"
               href={`tel:${PROFILE.phone.replace(/\s/g, "")}`}
-              className="block text-[var(--text-primary)] hover:text-[var(--amber)] transition-colors"
+              className="min-h-[44px] md:min-h-0 flex items-center text-[var(--text-primary)] hover:text-[var(--amber)] transition-colors"
             >
               ↗ {PROFILE.phone}
             </a>

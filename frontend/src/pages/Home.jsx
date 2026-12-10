@@ -69,9 +69,15 @@ const Home = () => {
 
   return (
     <div className="App grain relative">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[var(--amber)] focus:text-[#0D0D0D] focus:font-medium"
+      >
+        Skip to main content
+      </a>
       <CustomCursor />
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero />
         <Marquee />
         <About />

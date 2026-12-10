@@ -132,7 +132,7 @@ const PhotoCarousel = () => {
 
         <button
           onClick={() => navigate(-1)}
-          className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-sm text-white transition-colors z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
+          className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 w-11 h-11 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-sm text-white transition-colors z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
           aria-label="Previous photo"
         >
           <svg className="w-5 h-5 md:w-6 md:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -141,7 +141,7 @@ const PhotoCarousel = () => {
         </button>
         <button
           onClick={() => navigate(1)}
-          className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-sm text-white transition-colors z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
+          className="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 w-11 h-11 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-sm text-white transition-colors z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)]"
           aria-label="Next photo"
         >
           <svg className="w-5 h-5 md:w-6 md:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -163,8 +163,8 @@ const PhotoCarousel = () => {
                 setDirection(idx > currentIndex ? 1 : -1);
                 setCurrentIndex(idx);
               }}
-              className={`relative flex-shrink-0 snap-center rounded-md overflow-hidden transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] ${
-                isActive ? 'w-24 md:w-32 ring-2 ring-[var(--amber)]' : 'w-16 md:w-20 opacity-60 hover:opacity-100'
+              className={`relative flex-shrink-0 snap-center min-h-[44px] rounded-md overflow-hidden transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] ${
+                isActive ? 'w-24 md:w-32 ring-2 ring-[var(--amber)]' : 'w-[68px] md:w-20 opacity-60 hover:opacity-100'
               } aspect-[3/2]`}
               aria-label={`Go to photo ${idx + 1}`}
               aria-current={isActive ? 'true' : 'false'}

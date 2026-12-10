@@ -73,7 +73,7 @@ const ProjectCover = ({ hue, accent, title, year, ongoing, imageUrl, locale, fli
           onClick={onFlip}
           tabIndex={flipped ? -1 : 0}
           aria-expanded={flipped}
-          className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--amber)] hover:underline"
+          className="mt-4 min-h-[44px] md:min-h-0 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--amber)] hover:underline"
         >
           {locale === "fr" ? "Voir les détails" : "Show details"} →
         </button>
@@ -186,7 +186,7 @@ const ProjectCard = ({ project, index, locale }) => {
                       rel="noreferrer noopener"
                       tabIndex={flipped ? 0 : -1}
                       data-testid={`project-demo-${project.id}`}
-                      className="text-[var(--amber)] hover:underline inline-flex items-center gap-1"
+                      className="min-h-[44px] md:min-h-0 text-[var(--amber)] hover:underline inline-flex items-center gap-1"
                     >
                       ↗ {locale === "fr" ? "Démo" : "Demo"}
                     </a>
@@ -198,7 +198,7 @@ const ProjectCard = ({ project, index, locale }) => {
                       rel="noreferrer noopener"
                       tabIndex={flipped ? 0 : -1}
                       data-testid={`project-source-${project.id}`}
-                      className="text-[var(--text-primary)] hover:text-[var(--amber)] inline-flex items-center gap-1"
+                      className="min-h-[44px] md:min-h-0 text-[var(--text-primary)] hover:text-[var(--amber)] inline-flex items-center gap-1"
                     >
                       ↗ {locale === "fr" ? "Source" : "Source"}
                     </a>
@@ -213,7 +213,7 @@ const ProjectCard = ({ project, index, locale }) => {
                   onClick={handleBack}
                   tabIndex={flipped ? 0 : -1}
                   data-testid={`project-flip-${project.id}`}
-                  className="text-[11px] font-mono uppercase tracking-[0.3em] text-[var(--text-secondary)] hover:text-[var(--amber)] transition-colors"
+                  className="min-h-[44px] md:min-h-0 inline-flex items-center text-[11px] font-mono uppercase tracking-[0.3em] text-[var(--text-secondary)] hover:text-[var(--amber)] transition-colors"
                 >
                   ← {locale === "fr" ? "Retour" : "Back"}
                 </button>
@@ -228,7 +228,7 @@ const ProjectCard = ({ project, index, locale }) => {
         onClick={() => (flipped ? handleBack() : handleOpen())}
         aria-expanded={flipped}
         data-testid={`project-toggle-${project.id}`}
-        className="mt-3 self-start text-[11px] font-mono uppercase tracking-[0.3em] text-[var(--text-secondary)] hover:text-[var(--amber)] transition-colors"
+        className="mt-2 self-start min-h-[44px] md:min-h-0 inline-flex items-center text-[11px] font-mono uppercase tracking-[0.3em] text-[var(--text-secondary)] hover:text-[var(--amber)] transition-colors"
       >
         {flipped
           ? locale === "fr"

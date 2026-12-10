@@ -13,20 +13,20 @@ const Footer = () => {
           {t.footer.year} · Ian Bin Syahrul Azlan
         </div>
         <div className="text-[12px] text-[var(--text-secondary)]">{t.footer.built}</div>
-        <div className="flex items-center gap-5 font-mono text-[11px] uppercase tracking-[0.3em]">
+        <div className="flex flex-wrap items-center gap-3 md:gap-5 font-mono text-[11px] uppercase tracking-[0.3em]">
           <a
             data-testid="footer-cv"
             href={locale === "fr" ? PROFILE.cv_fr : PROFILE.cv_en}
             target="_blank"
             rel="noreferrer noopener"
-            className="text-[var(--text-primary)] hover:text-[var(--amber)] transition-colors"
+            className="min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 inline-flex items-center justify-center text-[var(--text-primary)] hover:text-[var(--amber)] transition-colors"
           >
             CV
           </a>
           <a
             data-testid="footer-email"
             href={`mailto:${PROFILE.email}`}
-            className="text-[var(--text-primary)] hover:text-[var(--amber)] transition-colors"
+            className="min-h-[44px] md:min-h-0 inline-flex items-center px-1 text-[var(--text-primary)] hover:text-[var(--amber)] transition-colors"
           >
             Email
           </a>
@@ -35,7 +35,7 @@ const Footer = () => {
             href={PROFILE.github}
             target="_blank"
             rel="noreferrer noopener"
-            className="text-[var(--text-primary)] hover:text-[var(--amber)] transition-colors"
+            className="min-h-[44px] md:min-h-0 inline-flex items-center px-1 text-[var(--text-primary)] hover:text-[var(--amber)] transition-colors"
           >
             GitHub
           </a>
@@ -44,7 +44,7 @@ const Footer = () => {
             href={PROFILE.linkedin}
             target="_blank"
             rel="noreferrer noopener"
-            className="text-[var(--text-primary)] hover:text-[var(--amber)] transition-colors"
+            className="min-h-[44px] md:min-h-0 inline-flex items-center px-1 text-[var(--text-primary)] hover:text-[var(--amber)] transition-colors"
           >
             LinkedIn
           </a>

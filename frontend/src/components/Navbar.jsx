@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useI18n } from "../context/I18nContext";
 import { PROFILE } from "../data/portfolio";
 
@@ -46,6 +46,15 @@ const Navbar = () => {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   const navItems = [
     { id: "home", label: t.nav.home },
@@ -112,7 +121,7 @@ const Navbar = () => {
                 data-testid={`locale-${l}`}
                 aria-pressed={locale === l}
                 onClick={() => setLocale(l)}
-                className={`px-2 py-1 rounded-full transition-all ${
+                className={`min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 px-2.5 py-1.5 md:px-2 md:py-1 rounded-full transition-all flex items-center justify-center ${
                   locale === l
                     ? "bg-[var(--amber)] text-[#0D0D0D]"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -126,8 +135,10 @@ const Navbar = () => {
           <button
             onClick={() => setOpen((s) => !s)}
             data-testid="nav-mobile-toggle"
-            className="md:hidden text-[var(--text-primary)] p-2"
+            className="md:hidden text-[var(--text-primary)] min-h-[44px] min-w-[44px] flex items-center justify-center"
             aria-label="Toggle menu"
+            aria-expanded={open}
+            aria-controls="mobile-nav-menu"
           >
             <div className="w-5 flex flex-col gap-[5px]">
               <span className="block h-px bg-current" />
@@ -138,38 +149,42 @@ const Navbar = () => {
         </div>
       </div>
 
-      {open && (
-        <motion.div
-          initial={{ height: 0, opacity: 0 }}
-          animate={{ height: "auto", opacity: 1 }}
-          exit={{ height: 0, opacity: 0 }}
-          className="md:hidden border-t border-white/5 bg-[#0D0D0D]/95 backdrop-blur-xl"
-        >
-          <div className="px-6 py-6 flex flex-col gap-4">
-            {navItems.map((item) => (
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-nav-menu"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="md:hidden overflow-hidden border-t border-white/5 bg-[#0D0D0D]/95 backdrop-blur-xl"
+          >
+            <nav aria-label="Mobile navigation" className="px-6 py-6 flex flex-col gap-2">
+              {navItems.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  data-testid={`nav-mobile-${item.id}`}
+                  onClick={() => setOpen(false)}
+                  className="font-display text-2xl text-[var(--text-primary)] min-h-[44px] flex items-center"
+                >
+                  {item.label}
+                </a>
+              ))}
               <a
-                key={item.id}
-                href={`#${item.id}`}
-                data-testid={`nav-mobile-${item.id}`}
+                href={locale === "fr" ? PROFILE.cv_fr : PROFILE.cv_en}
+                target="_blank"
+                rel="noreferrer noopener"
+                data-testid="nav-mobile-cv"
                 onClick={() => setOpen(false)}
-                className="font-display text-2xl text-[var(--text-primary)]"
+                className="font-display text-2xl text-[var(--amber)] min-h-[44px] inline-flex items-center gap-2"
               >
-                {item.label}
+                ↗ {t.nav.resume}
               </a>
-            ))}
-            <a
-              href={locale === "fr" ? PROFILE.cv_fr : PROFILE.cv_en}
-              target="_blank"
-              rel="noreferrer noopener"
-              data-testid="nav-mobile-cv"
-              onClick={() => setOpen(false)}
-              className="font-display text-2xl text-[var(--amber)] inline-flex items-center gap-2"
-            >
-              ↗ {t.nav.resume}
-            </a>
-          </div>
-        </motion.div>
-      )}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };
