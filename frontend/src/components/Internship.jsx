@@ -91,7 +91,7 @@ const Internship = () => {
                 transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 className="eyebrow"
               >
-                / 03 {t.internship.eyebrow}
+                {t.internship.eyebrow}
               </motion.div>
               <motion.h2
                 initial={reduced ? false : { opacity: 0, y: 24 }}

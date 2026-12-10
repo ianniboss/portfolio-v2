@@ -105,7 +105,7 @@ const Skills = () => {
     >
       <div className="max-w-[1400px] mx-auto">
         <div className="mb-16">
-          <div className="eyebrow">/ 02 {t.skills.eyebrow}</div>
+          <div className="eyebrow">{t.skills.eyebrow}</div>
           <h2
             className="font-display mt-4 text-3xl md:text-5xl tracking-tight leading-[1.05] text-[var(--text-primary)]"
             data-testid="skills-title"
