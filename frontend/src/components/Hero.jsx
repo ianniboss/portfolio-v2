@@ -6,31 +6,37 @@ import { useI18n } from "../context/I18nContext";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { PROFILE } from "../data/portfolio";
 
-const Typed = ({ text, delay = 0, speed = 55, className = "" }) => {
+const Typed = ({ text, delay = 0, speed = 28, className = "" }) => {
   const [out, setOut] = useState("");
   const reduced = useReducedMotion();
   useEffect(() => {
     if (reduced) {
       setOut(text);
-      return;
+      return undefined;
     }
     setOut("");
     let i = 0;
-    const start = setTimeout(() => {
-      const id = setInterval(() => {
+    let intervalId = null;
+    const startId = setTimeout(() => {
+      intervalId = setInterval(() => {
         i += 1;
         setOut(text.slice(0, i));
-        if (i >= text.length) clearInterval(id);
+        if (i >= text.length) {
+          clearInterval(intervalId);
+          intervalId = null;
+        }
       }, speed);
-      return () => clearInterval(id);
     }, delay);
-    return () => clearTimeout(start);
+    return () => {
+      clearTimeout(startId);
+      if (intervalId !== null) clearInterval(intervalId);
+    };
   }, [text, delay, speed, reduced]);
 
   return (
     <span className={className}>
       {out}
-      {out.length < text.length && <span className="caret">|</span>}
+      {out.length < text.length && <span className="caret" aria-hidden="true">|</span>}
     </span>
   );
 };
@@ -62,9 +68,9 @@ const Hero = () => {
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 lg:px-20 pt-40 md:pt-44 pb-24">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.45, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="eyebrow"
           data-testid="hero-eyebrow"
         >
@@ -75,17 +81,17 @@ const Hero = () => {
           data-testid="hero-title"
           className="font-display mt-6 text-[clamp(2.6rem,7vw,6.5rem)] leading-[0.95] tracking-tighter text-[var(--text-primary)] max-w-5xl"
         >
-          <Typed text={t.hero.titleParts[0]} delay={250} />
+          <Typed text={t.hero.titleParts[0]} delay={150} speed={25} />
           <br />
           <span className="text-[var(--amber)]">
-            <Typed text={t.hero.titleParts[1]} delay={1200} />
+            <Typed text={t.hero.titleParts[1]} delay={320} speed={22} />
           </span>
         </h1>
 
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 1.6, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.45, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
           className="mt-8 max-w-2xl text-base md:text-lg leading-relaxed text-[var(--text-secondary)]"
           data-testid="hero-subtitle"
         >
@@ -95,7 +101,7 @@ const Hero = () => {
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 1.85, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.45, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="mt-12 flex flex-wrap items-center gap-4"
         >
           <a
