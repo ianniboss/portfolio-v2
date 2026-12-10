@@ -21,7 +21,7 @@ const VideoCV = () => {
     >
       <article
         data-testid="video-cv-card"
-        className="w-full max-w-[960px] rounded-md border border-white/10 p-5 sm:p-8 md:p-10 text-left backdrop-blur-xl"
+        className="w-full max-w-[960px] rounded-lg border border-white/10 p-5 sm:p-8 md:p-10 text-left backdrop-blur-xl"
         style={{ background: "rgba(20, 24, 32, 0.72)" }}
       >
         <div className="eyebrow">// {t.videoCv.eyebrow}</div>
@@ -42,7 +42,7 @@ const VideoCV = () => {
 
         {/* Privacy-enhanced 16:9 YouTube embed, capped at 880px with no autoplay */}
         <div className="mt-7 w-full max-w-[880px]">
-          <div className="relative w-full aspect-video overflow-hidden rounded-sm border border-white/10 bg-black">
+          <div className="relative w-full aspect-video overflow-hidden rounded-lg border border-white/10 bg-black">
             <iframe
               data-testid="video-cv-iframe"
               src={PROFILE.videoCvEmbed}

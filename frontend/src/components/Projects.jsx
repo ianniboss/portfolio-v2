@@ -127,7 +127,7 @@ const ProjectCard = ({ project, index, locale, labels }) => {
       <div
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        className={`flip-card flex-1 rounded-sm focus-within:ring-2 focus-within:ring-[var(--amber)] focus-within:ring-offset-2 focus-within:ring-offset-[var(--bg-base)] ${flipped ? "is-flipped" : ""}`}
+        className={`flip-card flex-1 rounded-lg focus-within:ring-2 focus-within:ring-[var(--amber)] focus-within:ring-offset-2 focus-within:ring-offset-[var(--bg-base)] ${flipped ? "is-flipped" : ""}`}
       >
         <div
           className="flip-card-inner relative"
@@ -136,7 +136,7 @@ const ProjectCard = ({ project, index, locale, labels }) => {
         >
           <div
             aria-hidden={flipped}
-            className={`flip-face border border-white/10 rounded-sm overflow-hidden bg-[var(--surface-card)] ${flipped ? "pointer-events-none" : "pointer-events-auto"}`}
+            className={`flip-face border border-white/10 rounded-lg overflow-hidden bg-[var(--surface-card)] ${flipped ? "pointer-events-none" : "pointer-events-auto"}`}
           >
             <ProjectCover
               hue={project.coverHue}
@@ -152,7 +152,7 @@ const ProjectCard = ({ project, index, locale, labels }) => {
           </div>
           <div
             aria-hidden={!flipped}
-            className={`flip-face flip-back border border-white/10 rounded-sm overflow-y-auto bg-[var(--surface-card)] p-6 flex flex-col justify-between gap-6 ${flipped ? "pointer-events-auto" : "pointer-events-none"}`}
+            className={`flip-face flip-back border border-white/10 rounded-lg overflow-y-auto bg-[var(--surface-card)] p-6 flex flex-col justify-between gap-6 ${flipped ? "pointer-events-auto" : "pointer-events-none"}`}
           >
             <div>
               <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--amber)] mb-3">

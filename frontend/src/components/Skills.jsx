@@ -8,20 +8,20 @@ const GROUP_KEYS = ["lang", "web", "data", "ops"];
 
 const SkillBar = ({ name, level, color, animate }) => {
   const barRef = useRef(null);
-  const [width, setWidth] = useState(animate ? 0 : level * 100);
+  const [scale, setScale] = useState(animate ? 0 : level);
 
   const triggerFill = useCallback(() => {
-    requestAnimationFrame(() => setWidth(level * 100));
+    requestAnimationFrame(() => setScale(level));
   }, [level]);
 
   useEffect(() => {
     if (!animate) {
-      setWidth(level * 100);
-      return;
+      setScale(level);
+      return undefined;
     }
 
     const el = barRef.current;
-    if (!el) return;
+    if (!el) return undefined;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -45,15 +45,15 @@ const SkillBar = ({ name, level, color, animate }) => {
         {name}
       </span>
       <div
-        className="w-full h-[2px] rounded-full"
+        className="w-full h-[2px] rounded-full overflow-hidden"
         style={{ background: "rgba(255,255,255,0.08)" }}
       >
         <div
-          className="h-full rounded-full"
+          className="h-full w-full rounded-full origin-left"
           style={{
-            width: `${width}%`,
+            transform: `scaleX(${scale})`,
             background: color,
-            transition: animate ? "width 0.8s cubic-bezier(0.22,1,0.36,1)" : "none",
+            transition: animate ? "transform 0.8s cubic-bezier(0.22,1,0.36,1)" : "none",
           }}
         />
       </div>

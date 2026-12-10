@@ -142,7 +142,7 @@ const Contact = () => {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           data-testid="contact-form"
-          className="lg:col-span-7 p-8 md:p-10 rounded-md border border-white/10 backdrop-blur-xl"
+          className="lg:col-span-7 p-8 md:p-10 rounded-lg border border-white/10 backdrop-blur-xl"
           style={{ background: "rgba(20, 24, 32, 0.6)" }}
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -160,7 +160,7 @@ const Contact = () => {
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? "contact-error-name" : undefined}
                 data-testid="contact-input-name"
-                className="bg-transparent border-b border-white/15 focus:border-[var(--amber)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-card)] rounded-sm py-2 px-1 text-base text-[var(--text-primary)] transition-colors"
+                className="bg-transparent border-b border-white/15 focus:border-[var(--amber)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-card)] rounded-md py-2 px-1 text-base text-[var(--text-primary)] transition-colors"
               />
               {errors.name && (
                 <span id="contact-error-name" role="alert" className="font-mono text-[11px] text-[#e07a5f]">
@@ -182,7 +182,7 @@ const Contact = () => {
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? "contact-error-email" : undefined}
                 data-testid="contact-input-email"
-                className="bg-transparent border-b border-white/15 focus:border-[var(--amber)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-card)] rounded-sm py-2 px-1 text-base text-[var(--text-primary)] transition-colors"
+                className="bg-transparent border-b border-white/15 focus:border-[var(--amber)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-card)] rounded-md py-2 px-1 text-base text-[var(--text-primary)] transition-colors"
               />
               {errors.email && (
                 <span id="contact-error-email" role="alert" className="font-mono text-[11px] text-[#e07a5f]">
@@ -204,7 +204,7 @@ const Contact = () => {
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? "contact-error-message" : undefined}
               data-testid="contact-input-message"
-              className="bg-transparent border-b border-white/15 focus:border-[var(--amber)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-card)] rounded-sm py-2 px-1 text-base text-[var(--text-primary)] transition-colors resize-none"
+              className="bg-transparent border-b border-white/15 focus:border-[var(--amber)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-card)] rounded-md py-2 px-1 text-base text-[var(--text-primary)] transition-colors resize-none"
             />
             {errors.message && (
               <span id="contact-error-message" role="alert" className="font-mono text-[11px] text-[#e07a5f]">

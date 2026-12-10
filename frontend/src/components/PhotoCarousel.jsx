@@ -89,7 +89,7 @@ const PhotoCarousel = () => {
     >
       <div className="eyebrow mb-4">/ {t.experience.communityMoments}</div>
       
-      <div className="relative w-full aspect-[3/2] rounded-xl overflow-hidden bg-[var(--surface-card)] focus-within:ring-2 focus-within:ring-[var(--amber)]">
+      <div className="relative w-full aspect-[3/2] rounded-lg overflow-hidden bg-[var(--surface-card)] focus-within:ring-2 focus-within:ring-[var(--amber)]">
         <AnimatePresence initial={false} custom={direction}>
           <motion.img
             key={currentIndex}
@@ -162,7 +162,7 @@ const PhotoCarousel = () => {
                 setDirection(idx > currentIndex ? 1 : -1);
                 setCurrentIndex(idx);
               }}
-              className={`relative flex-shrink-0 snap-center min-h-[44px] rounded-md overflow-hidden transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] ${
+              className={`relative flex-shrink-0 snap-center min-h-[44px] rounded-lg overflow-hidden transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--amber)] ${
                 isActive ? 'w-24 md:w-32 ring-2 ring-[var(--amber)]' : 'w-[68px] md:w-20 opacity-60 hover:opacity-100'
               } aspect-[3/2]`}
               aria-label={`${t.experience.carousel.goToPhoto} ${idx + 1}`}

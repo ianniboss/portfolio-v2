@@ -30,7 +30,7 @@ const Beat = ({ beat, index, total, locale, reduced }) => {
     >
       <div className="md:w-1/2 shrink-0">
         <div
-          className="relative overflow-hidden rounded-xl border border-white/10 bg-black/40"
+          className="relative overflow-hidden rounded-lg border border-white/10 bg-black/40"
           style={{ aspectRatio: "16 / 9" }}
         >
           <img
@@ -38,7 +38,6 @@ const Beat = ({ beat, index, total, locale, reduced }) => {
             alt={title}
             loading="lazy"
             className="w-full h-full object-contain"
-            style={{ filter: "brightness(0.7) contrast(1.05)" }}
           />
           <div
             className="absolute inset-0 mix-blend-overlay opacity-25"

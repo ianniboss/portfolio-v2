@@ -48,7 +48,7 @@ const About = () => {
             variants={fadeUp}
             className="lg:col-span-5"
           >
-            <div className="relative aspect-[4/5] overflow-hidden border border-white/10 rounded-sm group">
+            <div className="relative aspect-[4/5] overflow-hidden border border-white/10 rounded-lg group">
               <img
                 src={PORTRAIT_URL}
                 alt={t.about.portraitAlt}
