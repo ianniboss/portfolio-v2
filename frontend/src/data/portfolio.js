@@ -246,7 +246,7 @@ export const PROJECTS = [
     descFr:
       "Un système de gestion de stationnement pour Toulouse, développé dans le cadre de la SAE3.01 à l'IUT Paul Sabatier. J'ai conçu la base de données relationnelle en PL/SQL et développé l'interface Java avec Eclipse (WindowBuilder). Au sein d'une équipe Scrum de quatre personnes, j'ai assuré le suivi qualité via SonarQube et la couverture de tests via JaCoCo.",
     stack: ["Java", "PL/SQL", "SQL Developer", "Eclipse", "SCRUM", "SonarQube", "JaCoCo"],
-    sourceUrl: "https://github.com/ianniboss/se-garer-sur-toulouse",
+    sourceUrl: `${GH}/se-garer-sur-toulouse`,
   },
   {
     id: "apache-ssl",
@@ -332,8 +332,8 @@ export const PROJECTS = [
   },
   {
     id: "mh-students",
-    titleEn: "Malaysian Student Resource Hub",
-    titleFr: "Hub étudiants malaisiens",
+    titleEn: "Rantau, Malaysian Student Resource Hub",
+    titleFr: "Rantau, Hub étudiants malaisiens",
     year: "2025 Ongoing",
     typeEn: "Personal full-stack",
     typeFr: "Personnel full-stack",
@@ -341,11 +341,11 @@ export const PROJECTS = [
     accent: "amber",
     image: "/assets/projects/mh_students.png",
     descEn:
-      "I launched this React and Firebase platform to bring Malaysian students in France together. Beyond simply tracking community events and live updates, it serves as a central guide for administrative processes and navigating new cities.",
+      "A platform for Malaysian students in France: events, an administrative resource library (CAF, Ameli, SFERE), a community board, and hubs for 10 cities. I built the React frontend with Firebase Authentication and Firestore, a FastAPI service for file uploads, and wrote the Firestore security rules myself.",
     descFr:
-      "J'ai lancé cette plateforme sous React et Firebase pour rassembler les étudiants malaisiens en France. Au-delà du simple suivi des événements et des mises à jour en direct, elle sert de guide central pour gérer les démarches administratives et découvrir de nouvelles villes.",
-    stack: ["React", "Firebase", "Firestore", "Google Maps API"],
-    sourceUrl: `${GH}/malaysian-students-resource-hub`,
+      "Une plateforme pour les étudiants malaisiens en France : événements, bibliothèque de ressources administratives (CAF, Ameli, SFERE), forum communautaire et pages dédiées à 10 villes. J'ai développé le frontend React avec Firebase Authentication et Firestore, un service FastAPI pour les téléversements, et écrit moi-même les règles de sécurité Firestore.",
+    stack: ["React", "Firebase", "Firestore", "FastAPI", "Tailwind CSS", "Framer Motion"],
+    sourceUrl: `${GH}/rantau`,
     ongoing: true,
   },
   {
@@ -381,7 +381,6 @@ export const PROJECTS = [
       "Cette application génère des légendes pour les réseaux sociaux en malais, anglais et français. J'ai conçu des prompts adaptés culturellement avec l'API Gemini.",
     stack: ["React", "Gemini API", "AI", "Content Gen"],
     demoUrl: "https://ian-hosts.infinityfreeapp.com",
-    sourceUrl: `${GH}/Social-Media-Caption-Generator`,
   },
   {
     id: "weather-app",
@@ -399,7 +398,6 @@ export const PROJECTS = [
       "J'ai créé une application web pour afficher la météo en temps réel. Le développement s'est concentré sur une interface mobile-first, tout en optimisant les données reçues et le mapping des icônes météorologiques.",
     stack: ["React", "OpenWeatherMap API", "Web Design"],
     demoUrl: "https://weather-app-ian.vercel.app",
-    sourceUrl: `${GH}/weather-app`,
   },
   {
     id: "ftm",
@@ -416,7 +414,7 @@ export const PROJECTS = [
     descFr:
       "Cette application permet aux entraîneurs de gérer leurs joueurs, leurs matchs et les statistiques de l'équipe. Je l'ai construite avec un backend PHP MVC couplé à une base MySQL normalisée.",
     stack: ["PHP", "MySQL", "CSS", "MVC"],
-    demoUrl: "http://ftm.wuaze.com",
+    demoUrl: "https://ftm.wuaze.com",
     sourceUrl: `${GH}/football-team-manager`,
     ongoing: true,
   },
@@ -436,7 +434,6 @@ export const PROJECTS = [
       "J'ai conçu ce convertisseur de médias en m'appuyant sur un backend Node.js rapide. Au lieu d'une simple barre de chargement, les utilisateurs ajoutent leurs fichiers à une file d'attente via une interface sur le thème de Sonic qui illustre la progression en direct.",
     stack: ["React", "Node.js", "Vercel"],
     demoUrl: "https://sonic-mp3-converter.vercel.app",
-    sourceUrl: `${GH}/sonic-mp3-converter`,
   },
   {
     id: "mario-notion",
@@ -454,7 +451,6 @@ export const PROJECTS = [
       "J'ai conçu un tableau de bord de productivité connecté à l'API Notion pour suivre les tâches et les objectifs. Il s'appuie sur un thème Mario pour intégrer des éléments de gamification au planning quotidien.",
     stack: ["React", "Notion API", "Tailwind CSS"],
     demoUrl: "https://mario-notion.vercel.app",
-    sourceUrl: `${GH}/mario-notion`,
   },
   {
     id: "cryptomaster",

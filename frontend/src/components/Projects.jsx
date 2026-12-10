@@ -149,8 +149,7 @@ const ProjectCard = ({ project, index, locale }) => {
                   >
                     ↗ {locale === "fr" ? "Source" : "Source"}
                   </a>
-                ) : null}
-                {!project.demoUrl && !project.sourceUrl && (
+                ) : (
                   <span className="text-[var(--text-secondary)]">
                     {locale === "fr" ? "Code sur demande" : "Code on request"}
                   </span>
