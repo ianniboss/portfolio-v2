@@ -89,7 +89,7 @@ const PhotoCarousel = () => {
     >
       <div className="eyebrow mb-4">/ {t.experience.communityMoments}</div>
       
-      <div className="relative w-full aspect-[3/2] rounded-xl overflow-hidden bg-[var(--bg-secondary)] focus-within:ring-2 focus-within:ring-[var(--amber)]">
+      <div className="relative w-full aspect-[3/2] rounded-xl overflow-hidden bg-[var(--surface-card)] focus-within:ring-2 focus-within:ring-[var(--amber)]">
         <AnimatePresence initial={false} custom={direction}>
           <motion.img
             key={currentIndex}

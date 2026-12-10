@@ -50,8 +50,7 @@ const About = () => {
                 src={PORTRAIT_URL}
                 alt="Ian Bin Syahrul Azlan portrait"
                 data-testid="about-portrait"
-                className="w-full h-full object-cover object-[50%_18%] grayscale group-hover:grayscale-0 transition-all duration-700"
-                style={{ filter: "contrast(1.05) brightness(0.98)" }}
+                className="w-full h-full object-cover object-[50%_18%] grayscale contrast-105 brightness-95 group-hover:grayscale-0 transition-all duration-700"
               />
               <div
                 className="absolute inset-0 mix-blend-overlay"
