@@ -1,4 +1,4 @@
-import React, { Suspense, useRef } from "react";
+import React, { Suspense, useLayoutEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Sphere, Line } from "@react-three/drei";
 import * as THREE from "three";
@@ -24,8 +24,11 @@ const GREAT_CIRCLE = (a, b, segments = 80) => {
   return points;
 };
 
+const DOT_COUNT = 480;
+
 const DotGlobe = () => {
   const groupRef = useRef(null);
+  const instancedRef = useRef(null);
   const reduced = useReducedMotion();
 
   useFrame((_, delta) => {
@@ -33,12 +36,12 @@ const DotGlobe = () => {
     groupRef.current.rotation.y += delta * 0.18;
   });
 
-  const dots = React.useMemo(() => {
-    const N = 480;
+  // Fibonacci sphere coordinates rendered via one instancedMesh draw call instead of 480 meshes.
+  const dots = useMemo(() => {
     const arr = [];
     const golden = Math.PI * (3 - Math.sqrt(5));
-    for (let i = 0; i < N; i++) {
-      const y = 1 - (i / (N - 1)) * 2;
+    for (let i = 0; i < DOT_COUNT; i++) {
+      const y = 1 - (i / (DOT_COUNT - 1)) * 2;
       const r = Math.sqrt(1 - y * y);
       const theta = golden * i;
       arr.push([Math.cos(theta) * r, y, Math.sin(theta) * r]);
@@ -46,21 +49,34 @@ const DotGlobe = () => {
     return arr;
   }, []);
 
-  const malaysia = latLonToVec3(3.14, 101.69, 1);
-  const france = latLonToVec3(43.6, 1.44, 1);
-  const arcPoints = GREAT_CIRCLE(malaysia, france);
+  useLayoutEffect(() => {
+    const mesh = instancedRef.current;
+    if (!mesh) return;
+    const dummy = new THREE.Object3D();
+    dots.forEach(([x, y, z], i) => {
+      dummy.position.set(x, y, z);
+      dummy.scale.setScalar(0.012);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(i, dummy.matrix);
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+  }, [dots]);
+
+  const { malaysia, france, arcPoints } = useMemo(() => {
+    const my = latLonToVec3(3.14, 101.69, 1);
+    const fr = latLonToVec3(43.6, 1.44, 1);
+    return { malaysia: my, france: fr, arcPoints: GREAT_CIRCLE(my, fr) };
+  }, []);
 
   return (
     <group ref={groupRef}>
       <Sphere args={[1, 32, 32]}>
         <meshBasicMaterial color="#0D0D0D" />
       </Sphere>
-      {dots.map((p, i) => (
-        <mesh key={i} position={p} scale={0.012}>
-          <sphereGeometry args={[1, 6, 6]} />
-          <meshBasicMaterial color="#9A9490" />
-        </mesh>
-      ))}
+      <instancedMesh ref={instancedRef} args={[null, null, DOT_COUNT]}>
+        <sphereGeometry args={[1, 6, 6]} />
+        <meshBasicMaterial color="#9A9490" />
+      </instancedMesh>
       <mesh position={[malaysia.x * 1.04, malaysia.y * 1.04, malaysia.z * 1.04]}>
         <sphereGeometry args={[0.035, 12, 12]} />
         <meshBasicMaterial color="#C8903A" />

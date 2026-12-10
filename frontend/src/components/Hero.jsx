@@ -1,10 +1,12 @@
-import React, { useEffect, useState } from "react";
+import React, { lazy, Suspense, useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import HeroScene from "./HeroScene";
 import ErrorBoundary from "./ErrorBoundary";
 import { useI18n } from "../context/I18nContext";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import { useInView } from "../hooks/useInView";
 import { PROFILE } from "../data/portfolio";
+
+const HeroScene = lazy(() => import("./HeroScene"));
 
 const Typed = ({ text, delay = 0, speed = 28, className = "" }) => {
   const [out, setOut] = useState("");
@@ -44,6 +46,7 @@ const Typed = ({ text, delay = 0, speed = 28, className = "" }) => {
 const Hero = () => {
   const { t, locale } = useI18n();
   const cvUrl = locale === "fr" ? PROFILE.cv_fr : PROFILE.cv_en;
+  const [sceneRef, sceneInView] = useInView("200px");
 
   return (
     <section
@@ -51,10 +54,14 @@ const Hero = () => {
       data-testid="section-hero"
       className="relative min-h-screen w-full overflow-hidden"
     >
-      <div className="absolute inset-0 z-0" aria-hidden="true">
-        <ErrorBoundary fallback={<div className="w-full h-full bg-[var(--bg-base)]" />}>
-          <HeroScene />
-        </ErrorBoundary>
+      <div ref={sceneRef} className="absolute inset-0 z-0" aria-hidden="true">
+        {sceneInView && (
+          <ErrorBoundary fallback={<div className="w-full h-full bg-[var(--bg-base)]" />}>
+            <Suspense fallback={<div className="w-full h-full bg-[var(--bg-base)]" />}>
+              <HeroScene />
+            </Suspense>
+          </ErrorBoundary>
+        )}
       </div>
 
       {/* Vignette */}

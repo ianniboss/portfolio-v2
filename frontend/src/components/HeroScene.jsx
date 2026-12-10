@@ -1,18 +1,17 @@
 import React, { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Icosahedron, OrbitControls, Stars, AdaptiveDpr } from "@react-three/drei";
-import * as THREE from "three";
+import { Float, Icosahedron, Stars, AdaptiveDpr } from "@react-three/drei";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 
 const FloatingShape = ({ position, color, scale = 1, wireframe = false, speed = 1 }) => {
   const ref = useRef(null);
-  useFrame((state, delta) => {
-    if (!ref.current) return;
+  useFrame((_, delta) => {
+    if (!ref.current || speed === 0) return;
     ref.current.rotation.x += delta * 0.18 * speed;
     ref.current.rotation.y += delta * 0.12 * speed;
   });
   return (
-    <Float speed={1.3 * speed} rotationIntensity={0.6} floatIntensity={1.2}>
+    <Float speed={1.3 * speed} rotationIntensity={speed ? 0.6 : 0} floatIntensity={speed ? 1.2 : 0}>
       <Icosahedron ref={ref} args={[1, 0]} position={position} scale={scale}>
         <meshStandardMaterial
           color={color}
@@ -27,10 +26,10 @@ const FloatingShape = ({ position, color, scale = 1, wireframe = false, speed = 
   );
 };
 
-const MouseRig = ({ children }) => {
+const MouseRig = ({ children, reduced }) => {
   const ref = useRef(null);
   useFrame((state) => {
-    if (!ref.current) return;
+    if (!ref.current || reduced) return;
     const { mouse } = state;
     ref.current.rotation.y += (mouse.x * 0.35 - ref.current.rotation.y) * 0.05;
     ref.current.rotation.x += (-mouse.y * 0.2 - ref.current.rotation.x) * 0.05;
@@ -70,15 +69,14 @@ const HeroScene = () => {
       <pointLight position={[4, 3, 1]} intensity={0.9} color="#2A8B7A" />
 
       <Suspense fallback={null}>
-        <MouseRig>
+        <MouseRig reduced={reduced}>
           {shapes.map((s, i) => (
             <FloatingShape key={i} speed={speed} {...s} />
           ))}
         </MouseRig>
-        <Stars radius={40} depth={30} count={1200} factor={3} fade speed={0.4} />
+        <Stars radius={40} depth={30} count={1200} factor={3} fade speed={reduced ? 0 : 0.4} />
       </Suspense>
       <AdaptiveDpr pixelated />
-      <OrbitControls enableZoom={false} enablePan={false} enableRotate={false} />
     </Canvas>
   );
 };

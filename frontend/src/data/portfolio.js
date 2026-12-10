@@ -242,7 +242,7 @@ export const PROJECTS = [
     typeFr: "Projet académique full-stack",
     coverHue: 36,
     accent: "amber",
-    image: "/assets/projects/parking.png",
+    image: "/assets/projects/parking.webp",
     descEn:
       "A team-built parking management system for Toulouse, developed as part of SAE3.01 at IUT Paul Sabatier. I designed the relational database in PL/SQL and built the Java desktop interface with Eclipse WindowBuilder. As part of a four-person Scrum team, I ensured code quality using SonarQube and JaCoCo for test coverage.",
     descFr:
@@ -259,7 +259,7 @@ export const PROJECTS = [
     typeFr: "Administration système",
     coverHue: 170,
     accent: "teal",
-    image: "/assets/projects/apache_ssl.png",
+    image: "/assets/projects/apache_ssl.webp",
     descEn:
       "I deployed and hardened an Apache2 server with SSL on Linux. This involved configuring virtual hosts, managing certificates, and tuning cipher suites, while securing the system using iptables and fail2ban.",
     descFr:
@@ -275,7 +275,7 @@ export const PROJECTS = [
     typeFr: "Web design multimédia",
     coverHue: 280,
     accent: "purple",
-    image: "/assets/projects/web_doc.png",
+    image: "/assets/projects/web_doc.webp",
     descEn:
       "I built a multimedia documentary integrating video, audio, and responsive layouts to support interactive storytelling. The goal was to explore how active participation drives user engagement.",
     descFr:
@@ -292,7 +292,7 @@ export const PROJECTS = [
     typeFr: "Projet académique desktop",
     coverHue: 12,
     accent: "amber",
-    image: "/assets/projects/tomato.png",
+    image: "/assets/projects/tomato.webp",
     descEn:
       "I developed a desktop application for managing tomato products and sales, featuring a product catalog, a dynamic shopping cart, and real-time stock management. Built with Java Swing, it uses an embedded JSON file system to automatically save and load stock updates. I structured the object-oriented architecture with Modelio and UML diagrams to keep the interface distinct from the core logic.",
     descFr:
@@ -309,7 +309,7 @@ export const PROJECTS = [
     typeFr: "Projet académique web",
     coverHue: 200,
     accent: "teal",
-    image: "/assets/projects/lol_stats.png",
+    image: "/assets/projects/lol_stats.webp",
     descEn:
       "I built an Oracle APEX dashboard to analyze League of Legends match data from the Riot Games API. I wrote the underlying SQL queries, views, and database triggers to extract performance metrics. The dashboard visualizes these statistics to show how factors like gold earned and damage dealt relate to match outcomes.",
     descFr:
@@ -325,7 +325,7 @@ export const PROJECTS = [
     typeFr: "Recherche & Développement",
     coverHue: 278,
     accent: "purple",
-    image: "/assets/projects/graphs.png",
+    image: "/assets/projects/graphs.webp",
     descEn:
       "I implemented the Dijkstra and Bellman-Ford algorithms to benchmark their empirical time complexity. The project also involved generating random weighted adjacency matrices, visualizing shortest paths using Matplotlib, and analyzing strong connectivity thresholds with the Roy-Warshall algorithm.",
     descFr:
@@ -341,7 +341,7 @@ export const PROJECTS = [
     typeFr: "Personnel full-stack",
     coverHue: 36,
     accent: "amber",
-    image: "/assets/projects/mh_students.png",
+    image: "/assets/projects/mh_students.webp",
     descEn:
       "A platform for Malaysian students in France: events, an administrative resource library (CAF, Ameli, SFERE), a community board, and hubs for 10 cities. I built the React frontend with Firebase Authentication and Firestore, a FastAPI service for file uploads, and wrote the Firestore security rules myself.",
     descFr:
@@ -359,7 +359,7 @@ export const PROJECTS = [
     typeFr: "Intelligence Artificielle",
     coverHue: 170,
     accent: "teal",
-    image: "/assets/projects/trilingual.png",
+    image: "/assets/projects/trilingual.webp",
     descEn:
       "I built a real-time Malay, English, and French translator powered by the Gemini API. I improved the application's speed and accuracy through parallel API calls and specific prompt engineering, while handling traffic with rate limiting.",
     descFr:
@@ -376,7 +376,7 @@ export const PROJECTS = [
     typeFr: "Intelligence Artificielle",
     coverHue: 280,
     accent: "purple",
-    image: "/assets/projects/captions.png",
+    image: "/assets/projects/captions.webp",
     descEn:
       "This application generates social media captions in Malay, English, and French. I designed culturally aware prompts and platform-specific formatting using the Gemini API.",
     descFr:
@@ -393,7 +393,7 @@ export const PROJECTS = [
     typeFr: "Application web",
     coverHue: 200,
     accent: "teal",
-    image: "/assets/projects/weather.png",
+    image: "/assets/projects/weather.webp",
     descEn:
       "I built a web app to display real-time weather and forecasts. The development focused on a mobile-first interface, while optimizing the data payloads and dynamically mapping weather icons.",
     descFr:
@@ -410,7 +410,7 @@ export const PROJECTS = [
     typeFr: "Application web",
     coverHue: 12,
     accent: "amber",
-    image: "/assets/projects/football.png",
+    image: "/assets/projects/football.webp",
     descEn:
       "This application allows coaches to manage players, matches, and team statistics. I built it with a PHP MVC backend connected to a normalized MySQL database, and created a responsive dashboard for viewing stats.",
     descFr:
@@ -429,7 +429,7 @@ export const PROJECTS = [
     typeFr: "Utilitaire média",
     coverHue: 36,
     accent: "amber",
-    image: "/assets/projects/sonic.png",
+    image: "/assets/projects/sonic.webp",
     descEn:
       "I built this media format converter around a fast Node.js backend. Rather than a basic progress bar, users queue their files through a Sonic-themed interface that visualizes the conversion process in real time.",
     descFr:
@@ -446,7 +446,7 @@ export const PROJECTS = [
     typeFr: "Productivité",
     coverHue: 280,
     accent: "purple",
-    image: "/assets/projects/mario.png",
+    image: "/assets/projects/mario.webp",
     descEn:
       "I built a productivity dashboard linked to the Notion API that tracks tasks and goals. It uses a Mario theme to introduce gamification elements into daily planning.",
     descFr:
@@ -463,7 +463,7 @@ export const PROJECTS = [
     typeFr: "Projet académique en C",
     coverHue: 220,
     accent: "blue",
-    image: "/assets/projects/crypto.png",
+    image: "/assets/projects/crypto.webp",
     descEn:
       "I developed a C-based command-line application implementing classical encryption algorithms like Caesar and Vigenère ciphers. As part of a two-person team, I programmed an interactive spy-themed menu for message encryption and decryption, supported by a modular codebase and a Makefile build system.",
     descFr:

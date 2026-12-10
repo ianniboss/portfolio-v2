@@ -1,10 +1,12 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { motion } from "framer-motion";
-import Globe from "./Globe";
 import ErrorBoundary from "./ErrorBoundary";
 import VideoCV from "./VideoCV";
 import { useI18n } from "../context/I18nContext";
+import { useInView } from "../hooks/useInView";
 import { PROFILE } from "../data/portfolio";
+
+const Globe = lazy(() => import("./Globe"));
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -19,6 +21,7 @@ const PORTRAIT_URL = PROFILE.portrait;
 
 const About = () => {
   const { t } = useI18n();
+  const [globeRef, globeInView] = useInView("150px");
 
   return (
     <section
@@ -118,13 +121,20 @@ const About = () => {
               className="mt-12 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-6 items-center border-t border-white/10 pt-8"
             >
               <div
+                ref={globeRef}
                 className="w-[160px] h-[160px] mx-auto sm:mx-0"
                 data-testid="about-globe"
                 aria-hidden="true"
               >
-                <ErrorBoundary fallback={<div className="w-full h-full rounded-full border border-white/10" />}>
-                  <Globe />
-                </ErrorBoundary>
+                {globeInView ? (
+                  <ErrorBoundary fallback={<div className="w-full h-full rounded-full border border-white/10" />}>
+                    <Suspense fallback={<div className="w-full h-full rounded-full border border-white/10" />}>
+                      <Globe />
+                    </Suspense>
+                  </ErrorBoundary>
+                ) : (
+                  <div className="w-full h-full rounded-full border border-white/10" />
+                )}
               </div>
               <div className="font-mono text-[12px] leading-relaxed text-[var(--text-secondary)]">
                 <div className="text-[10px] uppercase tracking-[0.3em] text-[var(--amber)] mb-2">

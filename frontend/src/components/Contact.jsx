@@ -1,14 +1,17 @@
-import React, { useState } from "react";
+import React, { lazy, Suspense, useState } from "react";
 import { motion } from "framer-motion";
 import { useI18n } from "../context/I18nContext";
+import { useInView } from "../hooks/useInView";
 import { PROFILE } from "../data/portfolio";
-import ContactParticles from "./ContactParticles";
 import ErrorBoundary from "./ErrorBoundary";
+
+const ContactParticles = lazy(() => import("./ContactParticles"));
 
 const FORMSPREE_ID = "xpqnenzg";
 
 const Contact = () => {
   const { t, locale } = useI18n();
+  const [particlesRef, particlesInView] = useInView("150px");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -39,10 +42,14 @@ const Contact = () => {
       data-testid="section-contact"
       className="relative py-28 md:py-40 px-6 md:px-12 lg:px-20 overflow-hidden"
     >
-      <div className="absolute inset-0 z-0 opacity-70" aria-hidden="true">
-        <ErrorBoundary fallback={<div className="w-full h-full" />}>
-          <ContactParticles />
-        </ErrorBoundary>
+      <div ref={particlesRef} className="absolute inset-0 z-0 opacity-70" aria-hidden="true">
+        {particlesInView && (
+          <ErrorBoundary fallback={<div className="w-full h-full" />}>
+            <Suspense fallback={null}>
+              <ContactParticles />
+            </Suspense>
+          </ErrorBoundary>
+        )}
       </div>
       <div
         className="absolute inset-0 z-[1] pointer-events-none"

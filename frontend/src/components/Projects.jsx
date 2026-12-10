@@ -29,6 +29,8 @@ const ProjectCover = ({ hue, accent, title, year, ongoing, imageUrl, locale, fli
       <img
         src={imageUrl}
         alt={title}
+        loading="lazy"
+        decoding="async"
         className="absolute inset-0 w-full h-full object-cover opacity-20 filter grayscale contrast-125 mix-blend-luminosity group-hover:opacity-35 transition-opacity duration-500"
       />
     )}
