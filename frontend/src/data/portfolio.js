@@ -517,6 +517,7 @@ export const PROJECTS = [
       "J'ai conçu ce convertisseur de médias en m'appuyant sur un backend Node.js rapide. Au lieu d'une simple barre de chargement, les utilisateurs ajoutent leurs fichiers à une file d'attente via une interface sur le thème de Sonic qui illustre la progression en direct.",
     stack: ["React", "Node.js", "Vercel"],
     demoUrl: "https://sonic-mp3-converter.vercel.app",
+    sourceUrl: `${GH}/sonic-mp3-converter`,
   },
   {
     id: "mario-notion",
@@ -534,6 +535,7 @@ export const PROJECTS = [
       "J'ai conçu un tableau de bord de productivité connecté à l'API Notion pour suivre les tâches et les objectifs. Il s'appuie sur un thème Mario pour intégrer des éléments de gamification au planning quotidien.",
     stack: ["React", "Notion API", "Tailwind CSS"],
     demoUrl: "https://mario-notion.vercel.app",
+    sourceUrl: `${GH}/mario-notion`,
   },
   {
     id: "cryptomaster",
