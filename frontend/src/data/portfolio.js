@@ -447,7 +447,6 @@ export const PROJECTS = [
     descFr:
       "J'ai développé un traducteur en temps réel pour le malais, l'anglais et le français, propulsé par l'API Gemini. J'ai amélioré la vitesse et la précision de l'application grâce aux appels API en parallèle et au prompt engineering ciblé, tout en contrôlant le trafic avec un système de limite de requêtes.",
     stack: ["React", "Gemini API", "Tailwind CSS", "AI"],
-    sourceUrl: `${GH}/trilingue-translator`,
   },
   {
     id: "captions",
