@@ -61,7 +61,7 @@ const SkillBar = ({ name, level, color, animate }) => {
   );
 };
 
-const CategoryBlock = ({ groupKey, label, color, skills, animate }) => (
+const CategoryBlock = ({ groupKey, label, color, skills, locale, animate }) => (
   <div>
     <span
       className="block font-mono text-[11px] uppercase tracking-[0.2em] mb-5"
@@ -72,7 +72,7 @@ const CategoryBlock = ({ groupKey, label, color, skills, animate }) => (
     {skills.map((s) => (
       <SkillBar
         key={s.name}
-        name={s.name}
+        name={locale === "fr" && s.nameFr ? s.nameFr : s.name}
         level={s.level}
         color={color}
         animate={animate}
@@ -82,7 +82,7 @@ const CategoryBlock = ({ groupKey, label, color, skills, animate }) => (
 );
 
 const Skills = () => {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const reduced = useReducedMotion();
 
   const grouped = GROUP_KEYS.map((key, idx) => ({
@@ -127,6 +127,7 @@ const Skills = () => {
               label={g.label}
               color={g.color}
               skills={g.skills}
+              locale={locale}
               animate={!reduced}
             />
           ))}
