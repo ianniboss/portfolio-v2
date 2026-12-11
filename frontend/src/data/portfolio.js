@@ -142,7 +142,7 @@ export const COPY = {
       },
     },
     footer: {
-      built: "Designed and built by Ian with React, Three.js, and FastAPI.",
+      built: "Designed and built by Ian with React, Three.js, and Tailwind CSS.",
       year: "© " + new Date().getFullYear(),
     },
   },
@@ -271,7 +271,7 @@ export const COPY = {
       },
     },
     footer: {
-      built: "Conçu et développé par Ian avec React, Three.js, et FastAPI.",
+      built: "Conçu et développé par Ian avec React, Three.js et Tailwind CSS.",
       year: "© " + new Date().getFullYear(),
     },
   },
