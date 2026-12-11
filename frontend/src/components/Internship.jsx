@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { INTERNSHIP_BEATS } from "../data/portfolio";
 import { useI18n } from "../context/I18nContext";
