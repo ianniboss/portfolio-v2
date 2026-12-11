@@ -21,7 +21,7 @@ const VideoCV = () => {
     >
       <article
         data-testid="video-cv-card"
-        className="w-full max-w-[960px] rounded-lg border border-white/10 p-5 sm:p-8 md:p-10 text-left backdrop-blur-xl"
+        className="w-full max-w-[960px] mx-auto rounded-lg border border-white/10 p-5 sm:p-8 md:p-10 text-center backdrop-blur-xl"
         style={{ background: "rgba(20, 24, 32, 0.72)" }}
       >
         <div className="eyebrow">// {t.videoCv.eyebrow}</div>
@@ -35,13 +35,13 @@ const VideoCV = () => {
 
         <p
           data-testid="video-cv-description"
-          className="mt-3 max-w-2xl text-base md:text-lg leading-relaxed text-[#c6c1b9]"
+          className="mt-3 max-w-2xl mx-auto text-base md:text-lg leading-relaxed text-[#c6c1b9]"
         >
           {t.videoCv.description}
         </p>
 
         {/* Privacy-enhanced 16:9 YouTube embed, capped at 880px with no autoplay */}
-        <div className="mt-7 w-full max-w-[880px]">
+        <div className="mt-7 w-full max-w-[880px] mx-auto">
           <div className="relative w-full aspect-video overflow-hidden rounded-lg border border-white/10 bg-black">
             <iframe
               data-testid="video-cv-iframe"
@@ -56,14 +56,14 @@ const VideoCV = () => {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-start gap-4">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
           <a
             href={PROFILE.videoCvUrl}
             target="_blank"
             rel="noopener noreferrer"
             data-testid="video-cv-youtube-link"
             data-magnetic
-            className="inline-flex items-center gap-2.5 border border-white/15 bg-white/[0.02] px-5 py-2.5 rounded-full text-sm font-medium text-[var(--text-primary)] hover:border-[var(--amber)] hover:text-[var(--amber)] transition-all duration-300"
+            className="min-h-[44px] inline-flex items-center gap-2.5 border border-white/15 bg-white/[0.02] px-5 py-2.5 rounded-full text-sm font-medium text-[var(--text-primary)] hover:border-[var(--amber)] hover:text-[var(--amber)] transition-all duration-300"
           >
             <span>{t.videoCv.watchOnYoutube}</span>
             <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
